@@ -1,4 +1,4 @@
-import { Component ,OnInit, EventEmitter, Output} from '@angular/core';
+import { Component , EventEmitter, Output} from '@angular/core';
 
 @Component({
   selector: 'app-gamecontrol',
@@ -7,14 +7,10 @@ import { Component ,OnInit, EventEmitter, Output} from '@angular/core';
   templateUrl: './gamecontrol.component.html',
   styleUrl: './gamecontrol.component.css'
 })
-export class GameControlComponent implements OnInit {
+export class GameControlComponent {
   @Output() numberGenerated = new EventEmitter<number>();
   numbers: number = 0;
   interval: any;
-
-  constructor() {}
-
-  ngOnInit() {}
 
   start() {
     this.interval = setInterval(() => {
