@@ -13,14 +13,18 @@ export class UsersService {
 
   constructor(_counterService:CounterService) { }
   setToActive(id:number){
-    this.activeUsers.push(this.inactiveUsers[id]);
-    this.inactiveUsers.splice(id,1);
-    this.counterService.incrementInActiveToActive();
+    if (id >= 0 && id < this.inactiveUsers.length) {
+      this.activeUsers.push(this.inactiveUsers[id]);
+      this.inactiveUsers.splice(id,1);
+      this.counterService.incrementInActiveToActive();
+    }
   }
   setToInActive(id:number){
-    this.inactiveUsers.push(this.activeUsers[id]);
-    this.activeUsers.splice(id,1);
-    this.counterService.incrementActiveToInActive();
+    if (id >= 0 && id < this.activeUsers.length) {
+      this.inactiveUsers.push(this.activeUsers[id]);
+      this.activeUsers.splice(id,1);
+      this.counterService.incrementActiveToInActive();
+    }
   }
 }
 
