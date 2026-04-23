@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ActiveComponent } from './active.component';
+import { UsersService } from '../users.service';
 
 describe('ActiveComponent', () => {
   let component: ActiveComponent;
@@ -8,7 +9,10 @@ describe('ActiveComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ActiveComponent]
+      imports: [ActiveComponent],
+      providers: [
+        { provide: UsersService, useValue: { activeUsers: [], setToInActive: () => {} } }
+      ]
     })
     .compileComponents();
     
